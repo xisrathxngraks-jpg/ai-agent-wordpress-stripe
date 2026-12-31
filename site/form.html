@@ -1,8 +1,8 @@
-<!-- wp:jetpack/contact-form {"subject":"Credits Kit support","confirmationType":"text","customThankyouMessage":"Thank you. Your message has arrived, and we will answer by email."} -->
+<!-- wp:jetpack/contact-form {"subject":"Credits Kit support","customThankyouHeading":"Thank you. Your message has arrived.","customThankyouMessage":"We will answer by email.","variationName":"default"} -->
 <div class="wp-block-jetpack-contact-form"><!-- wp:jetpack/field-email {"required":true} -->
 <div><!-- wp:jetpack/label {"label":"Your email address"} /-->
 
-<!-- wp:jetpack/input {"type":"email"} /--></div>
+<!-- wp:jetpack/input /--></div>
 <!-- /wp:jetpack/field-email -->
 
 <!-- wp:jetpack/field-textarea {"required":true} -->
@@ -11,5 +11,7 @@
 <!-- wp:jetpack/input {"type":"textarea"} /--></div>
 <!-- /wp:jetpack/field-textarea -->
 
-<!-- wp:jetpack/button {"element":"button","text":"Send","lock":{"remove":true}} /--></div>
+<!-- wp:button {"tagName":"button","type":"submit"} -->
+<div class="wp-block-button"><button type="submit" class="wp-block-button__link wp-element-button">Send</button></div>
+<!-- /wp:button --></div>
 <!-- /wp:jetpack/contact-form -->
