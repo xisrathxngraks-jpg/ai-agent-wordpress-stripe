@@ -1,0 +1,287 @@
+<!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"},"margin":{"top":"0"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center" style="margin-top:0"><!-- wp:column {"verticalAlignment":"center","width":"54%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:54%"><!-- wp:heading {"level":1,"className":"is-style-text-display"} -->
+<h1 class="wp-block-heading is-style-text-display">Prepaid credits for your Supabase app</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>People buy a pack of credits with Stripe and spend them on AI calls, exports, or anything else that costs you money to run. Credits Kit gives you the database, the Edge Functions and the React panel for that, plus 106 tests that check the balances.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{BUY_URL}}">Get Credits Kit for $29</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">One payment, no subscription. You download it right after paying.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"46%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:46%"><!-- wp:image {"id":{{PANEL_ID}},"sizeSlug":"full","linkDestination":"none","style":{"border":{"width":"1px","radius":"10px"}},"borderColor":"accent-6"} -->
+<figure class="wp-block-image size-full has-custom-border"><img src="{{PANEL_URL}}" alt="The credits panel in an app: a balance of 592 credits, three packs to buy from $9 to $129, and a history of jobs and purchases." class="has-border-color has-accent-6-border-color wp-image-{{PANEL_ID}}" style="border-width:1px;border-radius:10px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"var:preset|spacing|20"}}},"fontSize":"small"} -->
+<p class="has-small-font-size" style="margin-top:var(--wp--preset--spacing--20)">The React panel with sample data. It takes the font and button style of your app.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:heading {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+<h2 class="wp-block-heading alignwide" style="margin-top:var(--wp--preset--spacing--70)">What it takes care of</h2>
+<!-- /wp:heading -->
+
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Double clicks</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Every change locks the user's row in Postgres first. In the tests, 50 requests arrive at once and together they never spend more than the balance.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Missing webhooks</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The webhook and the return page both ask Stripe what was paid. Either one is enough to add the credits, and both together still add them once.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Failed jobs</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Credits are reserved before a job starts. When it ends, the user pays what it really cost. If it fails, they get everything back.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Refunds and disputes</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Refund half an order and half of its credits go. A dispute takes them back as well, and winning it returns them.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Changed prices</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The browser only says which pack to buy. The price and the number of credits come from your database, whatever else is sent.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Streamed answers</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A chat answer is charged when the stream ends. If the reader leaves halfway, only the part that was sent is charged.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--70)">Charging for a feature takes one call</h2>
+<!-- /wp:heading -->
+
+<!-- wp:code {"style":{"typography":{"fontSize":"clamp(0.75rem, 3.1vw, 0.875rem)"}}} -->
+<pre class="wp-block-code" style="font-size:clamp(0.75rem, 3.1vw, 0.875rem)"><code>const job = await withCredits({
+  userId: user.id,
+  max: 10,
+  key: `chat:${request_id}`,
+  note: "Chat reply",
+}, async () =&gt; {
+  const answer = await ask(prompt);
+  return {
+    result: answer.text,
+    cost: answer.totalTokens / 1000,
+  };
+});
+
+// job.result, job.charged, job.balance</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>This reserves 10 credits, runs your code and charges the real cost, rounded up to whole credits. A user with fewer than 10 gets a clear “not enough credits” answer before your model is called. The same <code>request_id</code> is never charged twice.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--70)">Paid, but no credits? Ask the doctor</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When a payment does not arrive, the cause is usually one wrong setting. The setup doctor checks your Supabase project and your Stripe account, then names the setting and the fix. It never prints your keys.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"typography":{"fontSize":"clamp(0.75rem, 3.1vw, 0.875rem)"}}} -->
+<pre class="wp-block-code" style="font-size:clamp(0.75rem, 3.1vw, 0.875rem)"><code>$ node credits-kit/scripts/doctor.mjs
+
+FAIL  Stripe can reach credits-webhook
+      Supabase asks for a login (401)
+      before your code runs. Stripe
+      has no login, so every event is
+      refused.
+      Fix: set verify_jwt = false for
+      credits-webhook, then deploy it
+      again (docs/1-setup.md, step 4).
+ok    credits-checkout is deployed and
+      asks for a login
+ok    credits-sync is deployed and
+      asks for a login</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--70)">What you get</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>The database part: packs, balances, orders, reservations, and a ledger that is never edited. Row Level Security is on for every table.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Edge Functions for the checkout, the webhook and the return page, and two examples to copy: a normal job and a streamed one.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A React panel with balance, packs and history, and a browser client that works without React.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Paste-ready versions of the functions, so you can install everything in the Supabase dashboard.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>The setup doctor, 73 database tests and 33 end-to-end tests. They run on your computer with a stand-in for Stripe.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Guides for setup, charging, fixing problems and going live, and an <code>AGENTS.md</code> for Claude Code, Cursor and other AI tools.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:columns {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"},"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns" style="margin-top:var(--wp--preset--spacing--60)"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">You need</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A Supabase project where people can sign in</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A Stripe account (test mode is enough to try everything)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Node.js for the doctor and the tests</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Not included</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Subscriptions</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Shared balances for teams</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Credits that expire</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Tax settings</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Your AI feature itself</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--70)">Questions</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:details -->
+<details class="wp-block-details"><summary>What if it does not work for me?</summary><!-- wp:paragraph -->
+<p>Write to us within 14 days of buying and you get your money back. If you would rather get it running, send us what the doctor prints and we will help you read it.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can I use it in client projects?</summary><!-- wp:paragraph -->
+<p>Yes, in as many projects as you like, your own and your clients'. You may not resell or publish the kit itself. The <a href="/license/">license</a> is one page long.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Do I need the command line?</summary><!-- wp:paragraph -->
+<p>Not for the installation. You can paste the SQL and the functions into the Supabase dashboard. Only the doctor and the tests need Node.js and a terminal.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>My app was built with an AI tool. Will it work?</summary><!-- wp:paragraph -->
+<p>Yes, if the app uses Supabase logins and you can add Edge Functions to its Supabase project. <code>AGENTS.md</code> tells the AI tool how to install the kit and which rules protect the balances.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Which versions was it tested with?</summary><!-- wp:paragraph -->
+<p>Postgres 17 and Edge Runtime 1.83 on a local Supabase stack, supabase-js 2.121, stripe-node 23.4 and React 19. It works with the new Supabase keys and with the older <code>anon</code> and <code>service_role</code> keys.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Is this made by Supabase or Stripe?</summary><!-- wp:paragraph -->
+<p>No. It is an independent product and is not affiliated with or endorsed by either company.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50"},"margin":{"top":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|30"},"border":{"radius":"10px"}},"backgroundColor":"accent-5","layout":{"type":"default"}} -->
+<div class="wp-block-group has-accent-5-background-color has-background" style="border-radius:10px;margin-top:var(--wp--preset--spacing--70);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"style":{"spacing":{"margin":{"top":"0"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:0">Credits Kit 1.0, $29</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A zip file with everything above. Pay once and use it in all your projects. You have 14 days to change your mind.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{BUY_URL}}">Get Credits Kit for $29</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
