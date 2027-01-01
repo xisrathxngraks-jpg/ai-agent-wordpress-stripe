@@ -23,7 +23,7 @@ const newId = (prefix) => `${prefix}_${randomBytes(12).toString("hex")}`;
 
 // ---- Fake Stripe: only the calls the shop makes -------------------------------
 
-const stripe = { sessions: new Map(), charges: new Map(), calls: [], down: false };
+const stripe = { sessions: new Map(), charges: new Map(), calls: [], down: false, lacks: [] };
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://fake");
@@ -33,6 +33,11 @@ const server = http.createServer((req, res) => {
   };
   stripe.calls.push(`${req.method} ${url.pathname}`);
   if (stripe.down) return reply(500, { error: { message: "Stripe is down", type: "api_error" } });
+  const lacks = stripe.lacks.find(([path]) => url.pathname.startsWith(path));
+  if (lacks) {
+    const message = `The provided key 'rk_test_*****line' does not have the required permissions for this endpoint on account 'acct_offline'. Having the '${lacks[1]}' permission would allow this request to continue.`;
+    return reply(403, { error: { message, type: "invalid_request_error" } });
+  }
   const missing = () => reply(404, { error: { code: "resource_missing", message: "No such object", type: "invalid_request_error" } });
   const [, , , last] = url.pathname.match(/^\/v1\/(checkout\/)?(sessions|charges)(?:\/(\w+))?$/) ?? [];
   if (url.pathname.startsWith("/v1/charges/")) {
@@ -107,7 +112,7 @@ before(async () => {
   });
   assert.equal(upload.status, 200, await upload.text());
 });
-beforeEach(() => { stripe.down = false; stripe.calls.length = 0; });
+beforeEach(() => { stripe.down = false; stripe.calls.length = 0; stripe.lacks = []; });
 after(() => { server.closeAllConnections(); server.close(); });
 
 // ---- Tests --------------------------------------------------------------------
@@ -256,6 +261,15 @@ test("the health check names what is wrong and shows no secret", async () => {
   assert.equal(bad.status, 500);
   assert.match(JSON.parse(text).stripe, /^error/);
   assert.doesNotMatch(text, /offline/);
+});
+
+test("the health check names every permission the key lacks", async () => {
+  stripe.lacks = [["/v1/payment_intents", "rak_payment_intent_read"], ["/v1/charges", "rak_charge_read"]];
+  const response = await visit("health");
+  const text = await response.text();
+  assert.equal(response.status, 500);
+  assert.equal(JSON.parse(text).stripe, "error: key needs rak_payment_intent_read, key needs rak_charge_read");
+  assert.doesNotMatch(text, /rk_test|acct_/);
 });
 
 test("other addresses and methods answer 404", async () => {

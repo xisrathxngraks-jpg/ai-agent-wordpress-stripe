@@ -8,8 +8,9 @@
 // Every download asks Stripe again whether the order is paid, so a customer gets
 // the file even if a webhook is late, and a refund closes the download.
 //
-// Deploy with verify_jwt = false. Secrets: STRIPE_SECRET_KEY (a restricted key
-// that can only read) and STRIPE_WEBHOOK_SECRET.
+// Deploy with verify_jwt = false. Secrets: STRIPE_WEBHOOK_SECRET and
+// STRIPE_SECRET_KEY, a restricted key that can only read Checkout Sessions,
+// Payment Intents, and Charges and Refunds.
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import Stripe from "npm:stripe@23.4.0";
 
@@ -181,18 +182,32 @@ async function webhook(req: Request): Promise<Response> {
   return json({ outcome: order.session ? order.state : "ignored" });
 }
 
+/** Logs the details and returns a short reason that is safe to show to anybody. */
+function reason(error: unknown): string {
+  console.error(error);
+  const { code, type, message = "unknown" } = error as { code?: string; type?: string; message?: string };
+  const permission = message.match(/rak_\w+/)?.[0]; // Stripe names what a restricted key lacks.
+  return permission ? `key needs ${permission}` : code ?? type ?? message;
+}
+
 async function health(): Promise<Response> {
   const check = async (work: () => Promise<string>) => {
     try {
       return await work();
     } catch (error) {
-      console.error(error);
-      return `error: ${(error as { code?: string }).code ?? (error instanceof Error ? error.message : "unknown")}`;
+      return `error: ${reason(error)}`;
     }
   };
   const [stripeKey, file, orders] = await Promise.all([
     check(async () => {
-      await stripe().checkout.sessions.list({ limit: 1 });
+      // One call for each permission the shop uses, so a missing one shows before a customer pays.
+      const calls = await Promise.allSettled([
+        stripe().checkout.sessions.list({ limit: 1 }),
+        stripe().paymentIntents.list({ limit: 1 }),
+        stripe().charges.list({ limit: 1 }),
+      ]);
+      const problems = calls.flatMap((call) => call.status === "rejected" ? [reason(call.reason)] : []);
+      if (problems.length) return `error: ${[...new Set(problems)].join(", ")}`;
       return secret("STRIPE_SECRET_KEY").includes("_live_") ? "live" : "test";
     }),
     check(async () => {
