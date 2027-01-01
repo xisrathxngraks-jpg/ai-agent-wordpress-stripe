@@ -1,4 +1,5 @@
-// Gives the file to people who paid, and to nobody else.
+// Gives the file to people who paid, and to nobody else. A payment with one of
+// Stripe's public test cards gets a stand-in file, never the product.
 //
 //   GET  /shop/thanks?session_id=...  Stripe sends the customer here after paying.
 //   GET  /shop/download               The button on the thank-you page.
@@ -17,13 +18,14 @@ import Stripe from "npm:stripe@23.4.0";
 const PRODUCT = "credits-kit"; // metadata.product_key of our Payment Link
 const BUCKET = "products";
 const FILE = "credits-kit-1.0.0.zip";
+const TEST_FILE = "credits-kit-test-order.zip"; // from delivery/test-order
 const COOKIE = "shop_order";
 const COOKIE_DAYS = 30;
 const EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded", "charge.refunded"];
 
 const site = Deno.env.get("SHOP_SITE_URL") ?? "https://creditskit.wordpress.com";
 const THANK_YOU = `${site}/thank-you/`;
-const HELP = `${site}/support/#download`;
+const HELP = `${site}/contact/#download`;
 
 type State = "paid" | "refunded" | "disputed" | "unpaid" | "unknown";
 interface Order {
@@ -134,8 +136,9 @@ async function download(req: Request): Promise<Response> {
   const order = await lookUp(cookie?.[1]);
   if (order.state !== "paid") return redirect(HELP);
 
-  const { data: file, error } = await database.storage.from(BUCKET).download(FILE);
-  if (error) throw new Error(`Could not read ${FILE}: ${error.message}`);
+  const name = order.session!.livemode ? FILE : TEST_FILE;
+  const { data: file, error } = await database.storage.from(BUCKET).download(name);
+  if (error) throw new Error(`Could not read ${name}: ${error.message}`);
   await quietly(record(order).then(async () => {
     const { error } = await database.from("shop_downloads").insert({ session_id: order.session!.id });
     if (error) throw new Error(`Could not store the download: ${error.message}`);
@@ -144,7 +147,7 @@ async function download(req: Request): Promise<Response> {
     headers: {
       "Content-Type": "application/zip",
       "Content-Length": String(file.size),
-      "Content-Disposition": `attachment; filename="${FILE}"`,
+      "Content-Disposition": `attachment; filename="${name}"`,
       "Cache-Control": "no-store",
     },
   });
@@ -198,7 +201,12 @@ async function health(): Promise<Response> {
       return `error: ${reason(error)}`;
     }
   };
-  const [stripeKey, file, orders] = await Promise.all([
+  const size = (name: string) => check(async () => {
+    const { data, error } = await database.storage.from(BUCKET).info(name);
+    if (error) throw error;
+    return `${data.size} bytes`;
+  });
+  const [stripeKey, file, testFile, orders] = await Promise.all([
     check(async () => {
       // One call for each permission the shop uses, so a missing one shows before a customer pays.
       const calls = await Promise.allSettled([
@@ -210,11 +218,8 @@ async function health(): Promise<Response> {
       if (problems.length) return `error: ${[...new Set(problems)].join(", ")}`;
       return secret("STRIPE_SECRET_KEY").includes("_live_") ? "live" : "test";
     }),
-    check(async () => {
-      const { data, error } = await database.storage.from(BUCKET).info(FILE);
-      if (error) throw error;
-      return `${data.size} bytes`;
-    }),
+    size(FILE),
+    size(TEST_FILE),
     check(async () => {
       const { count, error } = await database.from("shop_orders").select("*", { count: "exact", head: true });
       if (error) throw new Error(error.message);
@@ -225,6 +230,7 @@ async function health(): Promise<Response> {
     stripe: stripeKey,
     webhook_secret: Deno.env.get("STRIPE_WEBHOOK_SECRET") ? "set" : "error: missing",
     file,
+    test_file: testFile,
     database: orders,
   };
   const ok = !Object.values(report).some((value) => value.startsWith("error"));

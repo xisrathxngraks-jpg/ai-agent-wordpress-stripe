@@ -16,9 +16,10 @@ assert.match(new URL(API).hostname, /^(127\.0\.0\.1|localhost)$/, "These tests o
 
 const SHOP = `${API}/functions/v1/shop`;
 const SITE = "http://localhost:8080";
-const HELP = `${SITE}/support/#download`;
+const HELP = `${SITE}/contact/#download`;
 const FILE = "credits-kit-1.0.0.zip";
-const fileBytes = randomBytes(80_073);
+const TEST_FILE = "credits-kit-test-order.zip";
+const files = { [FILE]: randomBytes(80_073), [TEST_FILE]: randomBytes(511) };
 const newId = (prefix) => `${prefix}_${randomBytes(12).toString("hex")}`;
 
 // ---- Fake Stripe: only the calls the shop makes -------------------------------
@@ -57,9 +58,9 @@ const server = http.createServer((req, res) => {
 });
 
 /** A finished or unfinished checkout, as Stripe would store it. */
-function checkout({ paid = true, metadata = { product_key: "credits-kit" } } = {}) {
+function checkout({ paid = true, live = true, metadata = { product_key: "credits-kit" } } = {}) {
   const session = {
-    id: `cs_test_${randomBytes(20).toString("hex")}`, object: "checkout.session", metadata, livemode: false,
+    id: `cs_${live ? "live" : "test"}_${randomBytes(20).toString("hex")}`, object: "checkout.session", metadata, livemode: live,
     amount_total: 2900, currency: "usd", created: Math.floor(Date.now() / 1000),
     payment_status: paid ? "paid" : "unpaid", payment_intent: paid ? newId("pi") : null, charge: paid ? newId("ch") : null,
   };
@@ -106,11 +107,13 @@ function assertSentToHelp(response) {
 
 before(async () => {
   await new Promise((ready) => server.listen(12112, "0.0.0.0", ready));
-  const upload = await fetch(`${API}/storage/v1/object/products/${FILE}`, {
-    method: "POST", body: fileBytes,
-    headers: { apikey: local.SECRET_KEY, authorization: `Bearer ${local.SECRET_KEY}`, "content-type": "application/zip", "x-upsert": "true" },
-  });
-  assert.equal(upload.status, 200, await upload.text());
+  for (const [name, body] of Object.entries(files)) {
+    const upload = await fetch(`${API}/storage/v1/object/products/${name}`, {
+      method: "POST", body,
+      headers: { apikey: local.SECRET_KEY, authorization: `Bearer ${local.SECRET_KEY}`, "content-type": "application/zip", "x-upsert": "true" },
+    });
+    assert.equal(upload.status, 200, await upload.text());
+  }
 });
 beforeEach(() => { stripe.down = false; stripe.calls.length = 0; stripe.lacks = []; });
 after(() => { server.closeAllConnections(); server.close(); });
@@ -131,12 +134,22 @@ test("someone who paid gets the exact file", async () => {
   assert.equal(download.headers.get("content-type"), "application/zip");
   assert.equal(download.headers.get("content-disposition"), `attachment; filename="${FILE}"`);
   assert.equal(download.headers.get("cache-control"), "no-store");
-  assert.ok(Buffer.from(await download.arrayBuffer()).equals(fileBytes));
+  assert.ok(Buffer.from(await download.arrayBuffer()).equals(files[FILE]));
 
   const [order, ...more] = await ordersOf(session);
   assert.equal(more.length, 0);
-  assert.deepEqual([order.status, order.amount, order.currency, order.livemode], ["paid", 2900, "usd", false]);
+  assert.deepEqual([order.status, order.amount, order.currency, order.livemode], ["paid", 2900, "usd", true]);
   assert.equal((await downloadsOf(session)).length, 1);
+});
+
+test("a payment with a test card gets the stand-in file, never the product", async () => {
+  const session = checkout({ live: false });
+  const { response } = await buyAndDownload(session);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-disposition"), `attachment; filename="${TEST_FILE}"`);
+  assert.ok(Buffer.from(await response.arrayBuffer()).equals(files[TEST_FILE]));
+  const [order] = await ordersOf(session);
+  assert.deepEqual([order.status, order.livemode], ["paid", false]);
 });
 
 test("an unfinished or failed payment gets nothing", async () => {
@@ -240,7 +253,7 @@ test("while Stripe is down, customers are told to retry and events are sent agai
 
 test("the file and the orders cannot be read around the shop", async () => {
   const headers = { apikey: local.PUBLISHABLE_KEY };
-  for (const path of [`object/public/products/${FILE}`, `object/products/${FILE}`, `object/authenticated/products/${FILE}`]) {
+  for (const path of Object.keys(files).flatMap((name) => ["object/public", "object", "object/authenticated"].map((way) => `${way}/products/${name}`))) {
     const response = await fetch(`${API}/storage/v1/${path}`, { headers });
     assert.notEqual(response.status, 200, path);
   }
@@ -254,7 +267,8 @@ test("the health check names what is wrong and shows no secret", async () => {
   const good = await visit("health");
   assert.equal(good.status, 200);
   const report = await good.json();
-  assert.deepEqual([report.ok, report.stripe, report.file, report.webhook_secret], [true, "test", `${fileBytes.length} bytes`, "set"]);
+  assert.deepEqual(report, { ok: true, stripe: "test", webhook_secret: "set", file: "80073 bytes", test_file: "511 bytes", database: report.database });
+  assert.match(report.database, /^\d+ orders$/);
   stripe.down = true;
   const bad = await visit("health");
   const text = await bad.text();
