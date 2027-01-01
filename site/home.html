@@ -1,21 +1,25 @@
 <!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"},"margin":{"top":"0"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-center" style="margin-top:0"><!-- wp:column {"verticalAlignment":"center","width":"54%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:54%"><!-- wp:heading {"level":1,"className":"is-style-text-display"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:54%"><!-- wp:paragraph {"fontSize":"small","fontFamily":"manrope"} -->
+<p class="has-manrope-font-family has-small-font-size"><strong>Credits Kit by ISSARA Studio</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"is-style-text-display"} -->
 <h1 class="wp-block-heading is-style-text-display">Prepaid credits for your Supabase app</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>People buy a pack of credits with Stripe and spend them on AI calls, exports, or anything else that costs you money to run. Credits Kit gives you the database, the Edge Functions and the React panel for that, plus 106 tests that check the balances.</p>
+<p>Credits Kit is source code you download once and add to your own app. Your users buy a pack of credits with Stripe and spend them on AI calls, exports, or anything else that costs you money to run. You get the database, the Edge Functions and the React panel for that, plus 106 tests that check the balances.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{BUY_URL}}">Get Credits Kit for $29</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{BUY_URL}}">Buy Credits Kit for $29 USD</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
 <!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size">One payment, no subscription. You download it right after paying.</p>
+<p class="has-small-font-size">Instant digital download, delivered immediately after checkout. One-time payment through Stripe, no subscription.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -152,6 +156,10 @@ ok    credits-sync is deployed and
 <h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--70)">What you get</h2>
 <!-- /wp:heading -->
 
+<!-- wp:paragraph -->
+<p>One zip file (80 KB) with 33 files: SQL, TypeScript, a React component, Node.js scripts, and guides in Markdown. It is plain source code, so you can read and change all of it.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
 <li>The database part: packs, balances, orders, reservations, and a ledger that is never edited. Row Level Security is on for every table.</li>
@@ -234,26 +242,26 @@ ok    credits-sync is deployed and
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:details -->
+<details class="wp-block-details"><summary>How do I get the files?</summary><!-- wp:paragraph -->
+<p>After you pay, Stripe sends you to our download page. The button there gives you the zip file at once, and it keeps working for 30 days in the browser you paid with. If the download does not start, <a href="/contact/#download">here is what to do</a>.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>How do I pay?</summary><!-- wp:paragraph -->
+<p>On a checkout page run by Stripe. You pay $29 USD once, and nothing renews. We never see your card number.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
 <details class="wp-block-details"><summary>What if it does not work for me?</summary><!-- wp:paragraph -->
-<p>Write to us within 14 days of buying and you get your money back. If you would rather get it running, send us what the doctor prints and we will help you read it.</p>
+<p>Write to us within 14 days of buying and you get your money back. The <a href="/refund-policy/">refund policy</a> has the details. If you would rather get it running, send us what the doctor prints and we will help you read it.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Can I use it in client projects?</summary><!-- wp:paragraph -->
-<p>Yes, in as many projects as you like, your own and your clients'. You may not resell or publish the kit itself. The <a href="/license/">license</a> is one page long.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Do I need the command line?</summary><!-- wp:paragraph -->
-<p>Not for the installation. You can paste the SQL and the functions into the Supabase dashboard. Only the doctor and the tests need Node.js and a terminal.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>My app was built with an AI tool. Will it work?</summary><!-- wp:paragraph -->
-<p>Yes, if the app uses Supabase logins and you can add Edge Functions to its Supabase project. <code>AGENTS.md</code> tells the AI tool how to install the kit and which rules protect the balances.</p>
+<details class="wp-block-details"><summary>How do I get support?</summary><!-- wp:paragraph -->
+<p>Write to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> or use the <a href="/contact/">contact form</a>. We are available {{HOURS}}, and we answer within one day.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -264,24 +272,54 @@ ok    credits-sync is deployed and
 <!-- /wp:details -->
 
 <!-- wp:details -->
+<details class="wp-block-details"><summary>My app was built with an AI tool. Will it work?</summary><!-- wp:paragraph -->
+<p>Yes, if the app uses Supabase logins and you can add Edge Functions to its Supabase project. <code>AGENTS.md</code> tells the AI tool how to install the kit and which rules protect the balances.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Do I need the command line?</summary><!-- wp:paragraph -->
+<p>Not for the installation. You can paste the SQL and the functions into the Supabase dashboard. Only the doctor and the tests need Node.js and a terminal.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can I use it in client projects?</summary><!-- wp:paragraph -->
+<p>Yes, in as many projects as you like, your own and your clients'. You may not resell or publish the kit itself. The <a href="/terms/#license">license</a> is short, and a copy is in the download.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
 <details class="wp-block-details"><summary>Is this made by Supabase or Stripe?</summary><!-- wp:paragraph -->
 <p>No. It is an independent product and is not affiliated with or endorsed by either company.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50"},"margin":{"top":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|30"},"border":{"radius":"10px"}},"backgroundColor":"accent-5","layout":{"type":"default"}} -->
-<div class="wp-block-group has-accent-5-background-color has-background" style="border-radius:10px;margin-top:var(--wp--preset--spacing--70);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"style":{"spacing":{"margin":{"top":"0"}}}} -->
-<h2 class="wp-block-heading" style="margin-top:0">Credits Kit 1.0, $29</h2>
+<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--70)">Who you are buying from</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>A zip file with everything above. Pay once and use it in all your projects. You have 14 days to change your mind.</p>
+<p>{{DESCRIPTION}}</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We are an independent software studio in Thailand. Read more <a href="/about/">about us</a> or have a look at <a href="/astro-fury/">Astro Fury</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50"},"margin":{"top":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|30"},"border":{"radius":"10px"}},"backgroundColor":"accent-5","layout":{"type":"default"}} -->
+<div class="wp-block-group has-accent-5-background-color has-background" style="border-radius:10px;margin-top:var(--wp--preset--spacing--70);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"style":{"spacing":{"margin":{"top":"0"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:0">Credits Kit 1.0, $29 USD</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>One zip file with everything above, as an instant digital download. Pay once and use it in all your projects. You have 14 days to change your mind.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{BUY_URL}}">Get Credits Kit for $29</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{BUY_URL}}">Buy Credits Kit for $29 USD</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->

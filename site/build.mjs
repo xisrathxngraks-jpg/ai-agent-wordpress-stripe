@@ -8,7 +8,8 @@ const read = (path) => readFileSync(new URL(path, here), "utf8");
 const values = { FORM: read("form.html").trim(), ...settings };
 
 mkdirSync(new URL("build/", here), { recursive: true });
-for (const path of ["home.html", "thank-you.html", "support.html", "license.html", ...readdirSync(new URL("templates/", here)).map((name) => `templates/${name}`)]) {
+const pages = readdirSync(here).filter((name) => name.endsWith(".html") && name !== "form.html");
+for (const path of [...pages, ...readdirSync(new URL("templates/", here)).map((name) => `templates/${name}`)]) {
   const filled = read(path).replace(/\{\{(\w+)\}\}/g, (_, name) => {
     if (values[name] === undefined || values[name] === "") throw new Error(`${path}: no value for ${name}`);
     return values[name];
