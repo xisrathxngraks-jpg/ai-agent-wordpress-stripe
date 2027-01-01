@@ -1,0 +1,8 @@
+project_id = "credits-kit-shop"
+
+[api]
+auto_expose_new_tables = false
+
+# ลูกค้าและ Stripe ไม่มีบัญชีล็อกอินของ Supabase ฟังก์ชันนี้ตรวจสิทธิ์เองจาก Stripe
+[functions.shop]
+verify_jwt = false

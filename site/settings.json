@@ -1,0 +1,15 @@
+{
+  "THEME": "pub/ipsum",
+  "BUY_URL": "https://buy.stripe.com/test_14A00idNL5wGeuK6We3ks00",
+  "DOWNLOAD_URL": "https://vkpjfgwlfotrlkichcjd.supabase.co/functions/v1/shop/download",
+  "GAME_URL": "https://astro-fury.web.app",
+  "PANEL_ID": 4,
+  "PANEL_URL": "https://creditskit.wordpress.com/wp-content/uploads/2026/12/credits-panel.png",
+  "GAME_IMAGE_ID": 17,
+  "GAME_IMAGE_URL": "https://creditskit.wordpress.com/wp-content/uploads/2027/01/astro-fury.png",
+  "NAV_ID": 5,
+  "EMAIL": "xisrathxngraks@gmail.com",
+  "HOURS": "every day from 10:00 to 20:00 Thailand time (UTC+7)",
+  "UPDATED": "January 1, 2027",
+  "DESCRIPTION": "ISSARA Studio makes and sells two digital products. Credits Kit is a source-code package for developers who use Supabase and Stripe, sold for a one-time payment of $29 USD and delivered as an instant digital download (zip file) immediately after checkout. Astro Fury is our own free browser game, where players can buy optional packs of in-game crystals for $0.99 to $4.99 USD that are added to the game immediately after payment. All payments are one-time payments processed by Stripe, and there are no subscriptions."
+}
