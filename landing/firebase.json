@@ -1,0 +1,29 @@
+{
+  "hosting": {
+    "site": "credits-kit",
+    "public": "public",
+    "trailingSlash": true,
+    "redirects": [
+      { "source": "/contact", "destination": "https://creditskit.wordpress.com/contact/", "type": 302 },
+      { "source": "/terms", "destination": "https://creditskit.wordpress.com/terms/", "type": 302 },
+      { "source": "/privacy-policy", "destination": "https://creditskit.wordpress.com/privacy-policy/", "type": 302 },
+      { "source": "/refund-policy", "destination": "https://creditskit.wordpress.com/refund-policy/", "type": 302 }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "Permissions-Policy", "value": "camera=(), geolocation=(), microphone=()" },
+          { "key": "Cache-Control", "value": "public, max-age=600" }
+        ]
+      },
+      {
+        "source": "/images/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      }
+    ]
+  }
+}

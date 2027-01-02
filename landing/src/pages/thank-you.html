@@ -1,0 +1,45 @@
+<!--{
+  "path": "/thank-you/",
+  "title": "Your download | Credits Kit",
+  "description": "Download what you bought.",
+  "index": false
+}-->
+{{TEST_MODE}}
+<div class="border-b border-rule">{{part:header}}</div>
+<main class="band py-12 lg:py-16">
+  <div>
+    <h1 class="text-4xl lg:text-5xl">Thank you. Here is your download.</h1>
+    <ul class="mt-9 flex flex-wrap gap-4" data-files>
+      <li data-item="credits-kit"><a class="btn bg-brand text-white hover:bg-deep" href="{{SHOP_URL}}/download?item=credits-kit">Download Credits Kit</a></li>
+      <li data-item="credits-kit-admin" hidden><a class="btn bg-brand text-white hover:bg-deep" href="{{SHOP_URL}}/download?item=credits-kit-admin">Download Admin</a></li>
+      <li data-item="credits-kit-plans" hidden><a class="btn bg-brand text-white hover:bg-deep" href="{{SHOP_URL}}/download?item=credits-kit-plans">Download Plans</a></li>
+    </ul>
+    <p class="mt-5 max-w-[40rem] text-muted">Use this browser. It knows your order for 30 days. If a download does not start, or you lose the file later, <a class="link" href="{{BLOG_URL}}/contact/#download">write to us</a> from the address you used at checkout.</p>
+
+    <div class="mt-14 grid gap-x-16 gap-y-12 border-t border-rule pt-12 lg:grid-cols-2">
+      <section>
+        <h2 class="text-3xl">Your first steps</h2>
+        <ol class="mt-5 list-decimal space-y-4 pl-5">
+          <li>Unzip the file into the root of your app, next to your <code class="font-mono text-[0.9em]">supabase</code> folder, and open <code class="font-mono text-[0.9em]">START-HERE.md</code>.</li>
+          <li>Tell your AI tool “Read credits-kit/AGENTS.md and install the credits kit”, or follow the setup guide by hand. Stay in Stripe's test mode.</li>
+          <li>Run the doctor. It names the setting to change if something is wrong.</li>
+          <li>Buy your own smallest pack with the test card 4242 4242 4242 4242 and watch the credits arrive.</li>
+        </ol>
+        <p class="mt-6">Stuck? Write to <a class="link" href="mailto:{{EMAIL}}">{{EMAIL}}</a> and paste what the doctor prints. We answer within one day. Not right for you? You have 14 days to get your money back.</p>
+      </section>
+      {{UPSELL}}
+    </div>
+  </div>
+</main>
+{{part:footer}}
+<script>{
+  // The shop says what was bought. Every download is checked again on the server.
+  const bought = new URLSearchParams(location.search).get("got")?.split(",") ?? [];
+  const items = [...document.querySelectorAll("[data-item]")];
+  if (items.some((item) => bought.includes(item.dataset.item))) {
+    for (const item of items) item.hidden = !bought.includes(item.dataset.item);
+  }
+  const offer = document.querySelector("[data-offer]");
+  if (offer) offer.hidden = bought.includes("credits-kit-plans");
+  offer?.querySelector("button").addEventListener("click", () => { offer.hidden = true; });
+}</script>

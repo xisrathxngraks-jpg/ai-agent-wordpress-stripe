@@ -1,0 +1,32 @@
+<!--{
+  "path": "/launch-pack/",
+  "title": "Your launch pack | Credits Kit",
+  "description": "The checklist and the leak test for apps that sell credits.",
+  "index": false
+}-->
+<div class="border-b border-rule">{{part:header}}</div>
+<main class="band py-12 lg:py-16" data-lead>
+  <div>
+    <h1 class="text-4xl lg:text-5xl">Your launch pack is ready</h1>
+    <p class="mt-8"><a class="btn bg-brand text-white hover:bg-deep" href="/files/credits-launch-pack.zip" download>Download the launch pack</a></p>
+    <div class="mt-12 grid gap-x-16 gap-y-10 border-t border-rule pt-10 lg:grid-cols-2">
+      <section>
+        <h2 class="text-3xl">Start with check 7</h2>
+        <p class="mt-4">It takes ten minutes and finds the most expensive problem. You need Node.js 20 or newer.</p>
+        <ol class="mt-4 list-decimal space-y-3 pl-5">
+          <li>Make a test user and give them credits for exactly five requests.</li>
+          <li>Sign in as this user and copy the token your app sends in the <code class="font-mono text-[0.9em]">Authorization</code> header.</li>
+          <li>Run the script. It sends 20 requests at once.</li>
+        </ol>
+        <p class="mt-4">If more than five succeed, your credits leak. The checklist has the SQL that fixes it.</p>
+      </section>
+      <pre class="code-box min-w-0 self-start" tabindex="0"><code>node leak-test.mjs \
+  --url https://your-app/your-endpoint \
+  --paid 5 \
+  --header "Authorization: Bearer THE-TOKEN" \
+  --body '{"prompt":"Say hi"}'</code></pre>
+    </div>
+    <p class="mt-10">Still deciding on your prices? The <a class="link" href="/calculator/">calculator</a> works out how many credits a request should cost.</p>
+  </div>
+</main>
+{{part:footer}}

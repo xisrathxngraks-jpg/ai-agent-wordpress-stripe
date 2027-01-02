@@ -1,0 +1,193 @@
+<!--{
+  "path": "/",
+  "title": "Credits Kit: prepaid credits for Supabase + Stripe apps",
+  "description": "Source code that adds prepaid credits to your Supabase app: Stripe checkout and webhook, locked balances, a React panel and 120 tests. $29 once."
+}-->
+{{TEST_MODE}}
+<div class="on-dark bg-brand text-white">
+  {{part:header}}
+  <main class="band pb-16 pt-8 lg:pb-24 lg:pt-14">
+    <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[1.12fr_1fr] lg:items-center">
+      <div>
+        <h1 class="text-[clamp(2.375rem,5vw,3.875rem)] font-extrabold leading-[1.04] tracking-[-0.025em]"><!--ab:headline-->Sell prepaid credits in your Supabase app, and test for yourself that none leak<!--or-->Can your users spend the same credits twice? Credits Kit stops that<!--/ab--></h1>
+        <p class="mt-6 max-w-[35rem] text-xl leading-normal">Credits Kit is source code for your own project: Stripe checkout, the webhook, balances, a credits panel, and 120 tests that you run yourself. You pay once and keep all your sales.</p>
+        <p class="mt-8 flex flex-wrap gap-3">
+          <!--ab:cta--><a class="btn bg-white text-ink hover:bg-ink hover:text-white" data-buy="credits-kit" href="{{BUY_KIT}}">Buy Credits Kit for $29</a>
+          <a class="btn border border-white hover:bg-white hover:text-ink" href="#free">Test my app for leaks, free</a><!--or--><a class="btn bg-white text-ink hover:bg-ink hover:text-white" href="#free">Test my app for leaks, free</a>
+          <a class="btn border border-white hover:bg-white hover:text-ink" data-buy="credits-kit" href="{{BUY_KIT}}">Buy Credits Kit for $29</a><!--/ab-->
+        </p>
+        <p class="mt-5">Instant download. 14 days to get your money back.</p>
+      </div>
+      {{part:race}}
+    </div>
+  </main>
+</div>
+
+<section class="band py-16 lg:py-24">
+  <div>
+    <h2 class="max-w-[18em] text-3xl lg:text-5xl">A credits system looks like one column and a webhook, until people pay</h2>
+    <dl class="mt-12 border-b border-rule">
+      <div class="grid gap-x-12 gap-y-3 border-t border-rule py-7 md:grid-cols-[1fr_1.35fr_1.1fr]">
+        <dt class="text-xl font-bold leading-snug">“I paid and got nothing.”</dt>
+        <dd>Supabase asks for a login before your code runs. Stripe has no login, so its webhook gets a <code class="font-mono text-[0.9em]">401</code> and your app never hears about the payment. One deploy without the right setting brings the problem back.</dd>
+        <dd><b>In the kit:</b> the doctor tests this first and names the setting. If the webhook is late, the return page asks Stripe and adds the credits.</dd>
+      </div>
+      <div class="grid gap-x-12 gap-y-3 border-t border-rule py-7 md:grid-cols-[1fr_1.35fr_1.1fr]">
+        <dt class="text-xl font-bold leading-snug">“It worked in test mode.”</dt>
+        <dd>Test mode and live mode sign their events with different secrets. With the wrong one, your webhook refuses every real payment, on the day you launch.</dd>
+        <dd><b>In the kit:</b> the doctor compares paid orders in Stripe with the credits in your database and lists the ones that are missing.</dd>
+      </div>
+      <div class="grid gap-x-12 gap-y-3 border-t border-rule py-7 md:grid-cols-[1fr_1.35fr_1.1fr]">
+        <dt class="text-xl font-bold leading-snug">“The model bill is higher than my sales.”</dt>
+        <dd>Code that reads a balance now and subtracts later lets requests that arrive together spend the same credits. That takes no hacker. Two open tabs are enough.</dd>
+        <dd><b>In the kit:</b> credits are set aside in one locked step, before your model is called.</dd>
+      </div>
+      <div class="grid gap-x-12 gap-y-3 border-t border-rule py-7 md:grid-cols-[1fr_1.35fr_1.1fr]">
+        <dt class="text-xl font-bold leading-snug">“You charged me for an error.”</dt>
+        <dd>Models stop halfway and people close the tab. Refunds and disputes happen in Stripe, while the credits stay in your database and can still be spent.</dd>
+        <dd><b>In the kit:</b> a failed job costs nothing. A refund or a dispute takes the credits back.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="how" class="band bg-ink py-16 text-white lg:py-24 on-dark">
+  <div class="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+    <div>
+      <h2 class="text-3xl lg:text-5xl">Wrap your work in one function</h2>
+      <ol class="mt-8 space-y-6">
+        <li><b class="text-xl">1. Reserve.</b> The most this job can cost is set aside first. Postgres locks the balance while it does that, so two requests cannot take the same credits. Too few credits? Your code never starts.</li>
+        <li><b class="text-xl">2. Work.</b> Your own code runs: one model call, five of them, or a PDF export.</li>
+        <li><b class="text-xl">3. Charge.</b> The user pays what the job really cost and the rest is free again. If your code throws an error, they pay nothing.</li>
+      </ol>
+    </div>
+    <div class="min-w-0">
+      <pre class="code-box border border-white/25" tabindex="0"><code>const job = await withCredits({
+  userId: user.id,
+  max: 10,                    <span class="text-white/70">// the most it can cost</span>
+  key: `chat:${request_id}`,  <span class="text-white/70">// a retry is not charged twice</span>
+  note: "Chat reply",         <span class="text-white/70">// what the user sees</span>
+}, async () => {
+  const answer = await ask(prompt);
+  return {
+    result: answer.text,
+    cost: answer.totalTokens / 1000,
+  };
+});
+
+<span class="text-white/70">// job.result, job.charged, job.balance</span></code></pre>
+      <p class="mt-4">Streamed answers work the same way. If somebody closes the tab halfway, they pay for the part that was sent.</p>
+    </div>
+  </div>
+</section>
+
+<section id="inside" class="band py-16 lg:py-24">
+  <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[1.15fr_1fr]">
+    <div>
+      <h2 class="text-3xl lg:text-5xl">What you download</h2>
+      <p class="mt-5 max-w-[36rem]">A zip file with 38 files of SQL, TypeScript and guides. It is code you can read and change, and it runs in your own Supabase project.</p>
+      <dl class="mt-9 space-y-6">
+        <div><dt class="font-bold">The database</dt><dd>Five tables and the functions that change them. Every change is a line in a ledger that nobody can edit, not even your own server.</dd></div>
+        <div><dt class="font-bold">Checkout, webhook and return page</dt><dd>Three Edge Functions for payments, refunds and disputes. Each one also comes as a single file that you can paste into the Supabase dashboard.</dd></div>
+        <div><dt class="font-bold">The credits panel</dt><dd>A React component with the balance, your packs and the history. It takes its look from your app. For everything that is not React there is a small TypeScript client.</dd></div>
+        <div><dt class="font-bold">The doctor</dt><dd>A script that checks your real project and says which setting is wrong and how to fix it. It never prints a key.</dd></div>
+        <div><dt class="font-bold">Two examples to copy</dt><dd>One normal job and one streamed answer, with notes on calling a real model.</dd></div>
+        <div><dt class="font-bold">Instructions for your AI tool</dt><dd>Tell Claude Code, Cursor or Codex: “Read credits-kit/AGENTS.md and install the credits kit.” Or follow the setup guide by hand.</dd></div>
+      </dl>
+    </div>
+    <figure class="self-start rounded-lg border border-rule p-5 sm:p-7 lg:mt-3">
+      <img src="/images/credits-panel.png" width="1024" height="958" alt="The credits panel: a balance of 592 credits, three packs to buy for $9, $29 and $129, and a history with a PDF report, an image export, a chat reply, a purchase and a welcome gift." loading="lazy">
+      <figcaption class="mt-5 border-t border-rule pt-4 text-base text-muted">The credits panel in a test app, after one purchase and three jobs. Packs and prices are your own.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="tests" class="band border-t border-rule py-16 lg:py-24">
+  <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
+    <div>
+      <h2 class="text-3xl lg:text-5xl">120 tests, and you can read every name</h2>
+      <p class="mt-5">They run on your own computer, against a real local Supabase and a stand-in for Stripe, so you need no keys and pay nothing. On January 2, 2027 all 120 passed in a new project that was set up from the same zip file you download.</p>
+      <p class="mt-4">A stand-in is not the real Stripe. The setup guide ends with a purchase in your own Stripe test mode, and the doctor checks the result.</p>
+      <pre class="code-box mt-8 min-w-0" tabindex="0"><code>$ node credits-kit/scripts/doctor.mjs
+
+ok    Your Supabase project answers
+ok    The tables are there, and 3 packs are on sale
+ok    Visitors cannot read or change balances
+FAIL  Stripe can reach credits-webhook
+      Supabase asks for a login (401) before
+      your code runs. Stripe has no login, so
+      every event is refused.
+      Fix: set verify_jwt = false for
+      credits-webhook, then deploy it again
+      (docs/1-setup.md, step 4).</code></pre>
+    </div>
+    <div class="self-start border-b border-rule">
+      {{TESTS}}
+    </div>
+  </div>
+</section>
+
+{{REVIEWS}}
+
+<section id="pricing" class="band bg-sheet py-16 lg:py-24">
+  <div>
+    <h2 class="text-3xl lg:text-5xl">Pay once, use it in every project</h2>
+    <p class="mt-5 max-w-[40rem]">No monthly fee and no share of your sales. Your own projects and the projects you build for clients are included. Prices are in US dollars.</p>
+    <!--ab:offer-->{{PRICES}}<!--or-->{{PRICES_ONE}}<!--/ab-->
+    <div class="mt-12 max-w-[44rem]">
+      <h3 class="text-2xl">14 days to change your mind</h3>
+      <p class="mt-3">If Credits Kit is not right for you, write to us within 14 days and you get the full price back. You do not have to give a reason. We only ask you to remove the kit from your projects. The details are in the <a class="link" href="{{BLOG_URL}}/refund-policy/">refund policy</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band py-16 lg:py-24">
+  <div class="grid gap-x-16 gap-y-12 md:grid-cols-2">
+    <div>
+      <h2 class="text-3xl">Buy it if</h2>
+      <ul class="mt-5 list-disc space-y-3 pl-5">
+        <li>your app uses Supabase, and people sign in with Supabase Auth</li>
+        <li>you have a Stripe account, or can open one</li>
+        <li>you want to sell packs of credits that people use up</li>
+        <li>you want to own the code and the data</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-3xl">Do not buy it if</h2>
+      <ul class="mt-5 list-disc space-y-3 pl-5">
+        <li>your app runs on another database</li>
+        <li>you cannot open your own Supabase project, because your app builder hides it</li>
+        <li>you need one balance for a whole team, or credits that expire. Both are missing</li>
+        <li>you are looking for the AI feature itself. You bring that</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="band border-t border-rule py-16 lg:py-24">
+  <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_2fr]">
+    <h2 class="text-3xl lg:text-5xl">Questions</h2>
+    <div class="max-w-[46rem] divide-y divide-rule border-y border-rule">
+      <details><summary>Can my AI tool not write this for me?</summary><p class="pb-6">It can write most of it. The slow part is proving that it holds: requests that arrive together, events that arrive twice, refunds after the credits are spent. That is what the 120 tests are for. Your AI tool can still do the work, because AGENTS.md tells it how to install the kit and how to check the result.</p></details>
+      <details><summary>I built my app with Lovable, Bolt or Cursor. Does it work?</summary><p class="pb-6">Yes, if you can open your Supabase project. You can install it without a terminal by pasting the SQL and the functions into the Supabase dashboard. The doctor and the tests need Node.js 20.12 or newer on a computer.</p></details>
+      <details><summary>Do you see my data or take a share of my sales?</summary><p class="pb-6">No. The code runs in your own Supabase and Stripe accounts and never contacts us. It keeps working whether we exist or not.</p></details>
+      <details><summary>Which versions is it made for?</summary><p class="pb-6">We tested version 1.1.0 with Supabase CLI 3.8, Postgres 17, stripe-node 23.4 and React 19. Updates to version 1 are free.</p></details>
+      <details><summary>Can I sell monthly plans too?</summary><p class="pb-6">Yes, with Credits Kit Plans. It is part of Complete, or an add-on for $25. Every paid invoice brings the credits of the month. What is left of them ends with the month, and credits that people bought stay.</p></details>
+      <details><summary>What about sales tax and VAT?</summary><p class="pb-6">The kit does not work out taxes. You can turn on Stripe Tax, and refunds are still counted correctly.</p></details>
+      <details><summary>May I use it for clients?</summary><p class="pb-6">Yes, in as many projects as you like, and you may hand them over with the code inside. You may not resell or publish the kit itself. That includes public repositories.</p></details>
+      <details><summary>How do I get help and updates?</summary><p class="pb-6">Write to <a class="link" href="mailto:{{EMAIL}}">{{EMAIL}}</a>. We answer within one day. Send us what the doctor prints. Your download button works for 30 days and always gives you the newest version 1. After that, write to us from the address you used at checkout and we send you a new link.</p></details>
+      <details><summary>Why are there no customer reviews?</summary><p class="pb-6">Credits Kit is new. It went on sale in January 2027, and we do not make reviews up. Until there are real ones, you can read the names of all tests, run the free leak test on your own app, and ask for your money back within 14 days.</p></details>
+    </div>
+  </div>
+</section>
+
+{{part:free}}
+
+<section class="on-dark band bg-brand py-16 text-white lg:py-24">
+  <div class="flex flex-wrap items-center justify-between gap-x-16 gap-y-8">
+    <h2 class="max-w-[15em] text-3xl lg:text-5xl">Install it in test mode today and see your first credits arrive</h2>
+    <p><a class="btn bg-white text-ink hover:bg-ink hover:text-white" data-buy="credits-kit" href="{{BUY_KIT}}">Buy Credits Kit for $29</a></p>
+  </div>
+</section>
+{{part:footer}}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Credits Kit for Supabase + Stripe","description":"Source code that adds prepaid credits to a Supabase app: Stripe checkout and webhook, balances, a React panel, a setup doctor and 120 tests.","image":"{{ORIGIN}}/images/share.png","brand":{"@type":"Brand","name":"ISSARA Studio"},"offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"{{ORIGIN}}/"}}</script>
