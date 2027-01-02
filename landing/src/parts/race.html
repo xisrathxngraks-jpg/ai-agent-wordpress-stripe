@@ -1,0 +1,47 @@
+<figure class="race rounded-lg bg-white p-5 text-ink sm:p-7">
+  <figcaption class="text-xl font-bold leading-snug">A user has credits for 5 answers and sends 20 requests at the same moment.</figcaption>
+  <div class="mt-6 grid grid-cols-2 gap-x-5 sm:gap-x-9" aria-live="polite">
+    <div class="row-span-4 grid grid-rows-subgrid" data-side="leaky">
+      <h2 class="text-base font-bold leading-snug tracking-normal">Read the balance, subtract later</h2>
+      <div class="cells mt-3" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="mt-4 leading-snug"><b class="mr-0.5 text-3xl font-extrabold" data-sent>20</b> answers</p>
+      <p class="mt-1 leading-snug text-leak"><b class="mr-0.5 text-3xl font-extrabold" data-paid>1</b> paid for</p>
+    </div>
+    <div class="row-span-4 grid grid-rows-subgrid" data-side="safe">
+      <h2 class="text-base font-bold leading-snug tracking-normal">Credits Kit: reserve first</h2>
+      <div class="cells mt-3" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="mt-4 leading-snug"><b class="mr-0.5 text-3xl font-extrabold" data-sent>5</b> answers</p>
+      <p class="mt-1 leading-snug text-brand"><b class="mr-0.5 text-3xl font-extrabold" data-paid>5</b> paid for</p>
+    </div>
+  </div>
+  <ul class="key mt-6 flex flex-wrap gap-x-5 gap-y-1 border-t border-rule pt-4 text-base text-muted">
+    <li class="paid">paid answer</li>
+    <li class="leaked">free answer, you pay</li>
+    <li class="refused">refused, no credits</li>
+  </ul>
+  <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button type="button" class="btn bg-ink text-white hover:bg-brand disabled:bg-muted">Send 20 requests</button>
+    <span class="min-w-[14rem] flex-1 text-base text-muted">A replay of what we measured on one Supabase project. Eight runs, the same numbers each time.</span>
+  </p>
+</figure>
+<script>{
+  const race = document.querySelector(".race");
+  const [leaky, safe] = race.querySelectorAll("[data-side]");
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const show = (side, sent, paid, state = "") => {
+    side.querySelector("[data-sent]").textContent = sent;
+    side.querySelector("[data-paid]").textContent = paid;
+    side.dataset.state = state;
+  };
+  race.querySelector("button").addEventListener("click", async ({ currentTarget: button }) => {
+    button.disabled = true;
+    show(leaky, 0, 0, "waiting");
+    show(safe, 0, 0, "waiting");
+    await wait(250);
+    show(safe, 0, 0, "working"); // 15 requests are refused before the model is called.
+    await wait(1500);
+    show(leaky, 20, 1);
+    show(safe, 5, 5);
+    button.disabled = false;
+  });
+}</script>

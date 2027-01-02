@@ -1,0 +1,12 @@
+{
+  "SITE_URL": "https://credits-kit.web.app",
+  "SHOP_URL": "https://vkpjfgwlfotrlkichcjd.supabase.co/functions/v1/shop",
+  "BLOG_URL": "https://creditskit.wordpress.com",
+  "EMAIL": "xisrathxngraks@gmail.com",
+  "BUY_KIT": "https://buy.stripe.com/test_3cI3cu9xvf7geuK3K23ks01",
+  "BUY_COMPLETE": "https://buy.stripe.com/test_9B67sKeRP1gq3Q680i3ks02",
+  "BUY_PLANS": "https://buy.stripe.com/test_7sY5kCbFD2ku86m5Sa3ks03",
+  "LEAD_FORM_URL": "",
+  "EXPERIMENT": "",
+  "REVIEWS": []
+}

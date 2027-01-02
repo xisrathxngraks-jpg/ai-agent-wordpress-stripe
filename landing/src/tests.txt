@@ -1,0 +1,137 @@
+# Reserving and charging
+puts credits aside without taking them
+works for the very last credit
+answers not_enough and stores nothing if there are too few
+answers not_enough for a user who never had credits
+50 requests at once never get more than the balance
+50 copies of one request reserve once
+two users can use the same key
+a crashed job gives its credits back when its time is over
+the time limit can be set for each job
+refuses zero, negative and missing amounts
+refuses empty and endless keys
+refuses a user who does not exist
+takes the real cost and frees the rest
+never takes more than was reserved
+a free job leaves no line in the history
+refuses a negative or missing cost
+20 calls for one job charge once and all get the same answer
+a finished job cannot be started again
+a released job cannot be charged
+an unknown job is reported
+a job that ends after its time still pays from what is left
+a job that ends after its time never takes what another job has reserved
+if a job is tried again, the first try cannot charge any more
+gives everything back and leaves no line in the history
+changes nothing after the charge
+lets the same request try again
+charge and release at the same moment: only one of them counts
+
+# Orders, refunds and disputes
+a payment adds the credits once, however often it is reported
+two orders at the same moment are both added
+the user gets what was sold, even if the pack has changed since
+refund half an order and half of its credits go
+partial refunds add up without rounding errors
+with tax on top, the share is counted from what was paid
+an order made free by a coupon still brings its credits
+a dispute takes the credits, winning it returns them
+a refund and a dispute together never take more than the order brought
+a refund after the credits were spent leaves the user below zero
+an older answer from Stripe cannot undo a newer one
+an order of another project is left alone
+a sale stays on record after the user is deleted, and a late refund still works
+adds credits and a line in the history
+20 calls with the same key add once
+a minus takes credits away
+refuses zero and a missing key
+
+# Who can read and change what
+everybody sees the packs on sale, nobody sees the others
+users see only their own rows in credit_balances, visitors see none
+users see only their own rows in credit_orders, visitors see none
+users see only their own rows in credit_reservations, visitors see none
+users see only their own rows in credit_ledger, visitors see none
+users see only their own rows in credit_accounts, visitors see none
+nobody can write to credit_packs from the browser
+nobody can write to credit_balances from the browser
+nobody can write to credit_orders from the browser
+nobody can write to credit_reservations from the browser
+nobody can write to credit_ledger from the browser
+credits_lock() cannot be called from the browser
+credits_post() cannot be called from the browser
+credits_reserve() cannot be called from the browser
+credits_charge() cannot be called from the browser
+credits_release() cannot be called from the browser
+credits_grant() cannot be called from the browser
+credits_apply_order() cannot be called from the browser
+
+# The ledger
+nobody can edit or delete a line, not even your own server
+400 mixed actions at once: no line is lost, and every line adds up
+
+# Checkout and return page
+asks for a login
+takes the price and the credits from the database, whatever the browser sends
+sells only packs that are on sale
+comes back to your app only
+gives a clear answer while Stripe is down
+answers browsers on other origins, and only POST
+adds the credits even if no webhook ever arrives
+and the webhook together add them once
+adds nothing before the payment is complete
+does not accept the order of somebody else
+
+# The webhook
+adds the credits once, however often Stripe repeats the event (snapshot)
+takes credits back after a refund (snapshot)
+takes credits during a dispute and returns them if you win (snapshot)
+adds the credits once, however often Stripe repeats the event (thin)
+takes credits back after a refund (thin)
+takes credits during a dispute and returns them if you win (thin)
+handles a refund even if the event about the payment never came
+waits for payments that take days
+leaves the credits alone when a bank only asks a question
+refuses everything Stripe did not sign
+believes Stripe's answer, not the text of the event
+ignores other things you sell, other projects and other events
+answers 500 while Stripe is down, so that Stripe sends the event again
+
+# Jobs and streamed answers
+is charged what it really cost, rounded up
+does not start without enough credits
+costs nothing if it fails, and can be tried again
+is charged once if the same request is sent ten times
+is charged when it ends, before the last byte arrives
+costs only the part that was sent if the reader leaves
+costs nothing if the model stops halfway, and says so
+does not start without enough credits
+
+# The doctor
+a healthy project passes, without a single key in the output
+your local stack passes
+names the problem if the login check of Supabase is on for the webhook
+names the problem if a function is not deployed
+names the problem if the signing secret is missing
+names the problem if the app address is missing
+names the problem if a function crashes at the start
+names the problem if the SQL was not run
+names the problem if no pack is on sale
+names the problem if visitors can give credits away
+names the problem if visitors can read balances
+names the problem if Stripe has no webhook for this project
+names the problem if the webhook misses events
+names the problem if the webhook is switched off
+names the problem if the restricted key lacks a right
+names the problem if Stripe refuses the key
+finds the order that was paid but got no credits
+warns if a secret key is used as the publishable one, also in the old format
+says so if nothing answers, or if the settings are missing
+
+# Files to paste into the dashboard
+there is one paste-ready file for each function
+dashboard/credits-checkout.ts is up to date
+dashboard/credits-sync.ts is up to date
+dashboard/credits-webhook.ts is up to date
+dashboard/example-chat.ts is up to date
+dashboard/example-job.ts is up to date

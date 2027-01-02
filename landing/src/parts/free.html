@@ -1,0 +1,19 @@
+<section id="free" class="band bg-sheet py-16 lg:py-24">
+  <div class="grid gap-x-16 gap-y-12 md:grid-cols-2 md:items-center">
+    <div>
+      <h2 class="text-3xl lg:text-4xl">Test your own app for leaks, free</h2>
+      <p class="mt-5">The launch pack has the script that sends 20 requests at once, and a checklist of 12 things to try before you sell credits. Both work with the code you already have. You do not need Credits Kit to use them.</p>
+      {{LEAD}}
+    </div>
+    <pre class="code-box min-w-0" tabindex="0"><code>$ node leak-test.mjs --url https://your-app/chat \
+    --paid 5 --header "Authorization: Bearer …"
+
+Sending 20 requests at once. The credits pay for 5.
+
+   20 × 200  {"answer":"Hello!"}
+
+Done in 1.8 seconds.
+LEAK: 20 requests succeeded, and only 5 were paid
+for. You gave away 15.</code></pre>
+  </div>
+</section>

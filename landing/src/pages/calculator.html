@@ -1,0 +1,172 @@
+<!--{
+  "path": "/calculator/",
+  "title": "AI credits pricing calculator: how many credits per request?",
+  "description": "Enter your token use, model prices and credit packs. See how many credits to charge and reserve per request, and what each pack leaves you after Stripe's fee."
+}-->
+{{TEST_MODE}}
+<div class="on-dark bg-brand text-white">
+  {{part:header}}
+  <div class="band pb-12 pt-8 lg:pb-16 lg:pt-12">
+    <div>
+      <h1 class="max-w-[16em] text-[clamp(2.25rem,4.6vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">How many credits should one request cost?</h1>
+      <p class="mt-5 max-w-[42rem] text-xl leading-normal">Enter what your model costs and the packs you sell. You get the credits to charge, the credits to set aside before the model starts, and what every pack leaves you.</p>
+    </div>
+  </div>
+</div>
+
+<main class="band py-12 lg:py-16">
+  <form class="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.05fr]" novalidate>
+    <div class="space-y-10">
+      <fieldset>
+        <legend class="text-2xl font-bold">One request</legend>
+        <table class="mt-4 w-full text-left">
+          <thead><tr class="text-base text-muted"><th class="w-[38%] pb-2 font-normal"><span class="sr-only">Tokens</span></th><th class="pb-2 pr-3 font-normal" scope="col">Normal</th><th class="pb-2 font-normal" scope="col">Longest</th></tr></thead>
+          <tbody>
+            <tr><th class="py-1.5 pr-3 font-normal" scope="row">Input tokens</th><td class="py-1.5 pr-3"><input class="field" name="input" inputmode="decimal" value="1500" aria-label="Input tokens of a normal request"></td><td class="py-1.5"><input class="field" name="longInput" inputmode="decimal" value="8000" aria-label="Input tokens of the longest request"></td></tr>
+            <tr><th class="py-1.5 pr-3 font-normal" scope="row">Output tokens</th><td class="py-1.5 pr-3"><input class="field" name="output" inputmode="decimal" value="600" aria-label="Output tokens of a normal request"></td><td class="py-1.5"><input class="field" name="longOutput" inputmode="decimal" value="4000" aria-label="Output tokens of the longest request"></td></tr>
+          </tbody>
+        </table>
+        <p class="mt-2 text-base text-muted">The longest output is your <code class="font-mono text-[0.9em]">max_tokens</code>. The longest input is the limit in your code. About 750 English words are 1,000 tokens.</p>
+      </fieldset>
+      <fieldset>
+        <legend class="text-2xl font-bold">What the model costs</legend>
+        <div class="mt-4 grid gap-x-3 gap-y-4 sm:grid-cols-3 sm:items-end">
+          <label>$ per 1M input tokens<input class="field mt-1" name="priceIn" inputmode="decimal" value="2"></label>
+          <label>$ per 1M output tokens<input class="field mt-1" name="priceOut" inputmode="decimal" value="10"></label>
+          <label>$ other cost per request<input class="field mt-1" name="extra" inputmode="decimal" value="0"></label>
+        </div>
+        <p class="mt-3 text-base text-muted">The numbers are an example. Look up your model at <a class="link" href="https://claude.com/pricing">Anthropic</a>, <a class="link" href="https://openai.com/api/pricing/">OpenAI</a> or <a class="link" href="https://ai.google.dev/gemini-api/docs/pricing">Google</a>. Other costs are things like a web search or an image.</p>
+      </fieldset>
+      <fieldset>
+        <legend class="text-2xl font-bold">Your packs</legend>
+        <table class="mt-4 w-full text-left">
+          <thead><tr class="text-base text-muted"><th class="w-[38%] pb-2 font-normal"><span class="sr-only">Pack</span></th><th class="pb-2 pr-3 font-normal" scope="col">Price in $</th><th class="pb-2 font-normal" scope="col">Credits</th></tr></thead>
+          <tbody>
+            <tr><th class="py-1.5 pr-3 font-normal" scope="row">Small</th><td class="py-1.5 pr-3"><input class="field" name="price1" inputmode="decimal" value="9" aria-label="Price of the small pack"></td><td class="py-1.5"><input class="field" name="credits1" inputmode="decimal" value="500" aria-label="Credits in the small pack"></td></tr>
+            <tr><th class="py-1.5 pr-3 font-normal" scope="row">Medium</th><td class="py-1.5 pr-3"><input class="field" name="price2" inputmode="decimal" value="29" aria-label="Price of the medium pack"></td><td class="py-1.5"><input class="field" name="credits2" inputmode="decimal" value="2000" aria-label="Credits in the medium pack"></td></tr>
+            <tr><th class="py-1.5 pr-3 font-normal" scope="row">Large</th><td class="py-1.5 pr-3"><input class="field" name="price3" inputmode="decimal" value="129" aria-label="Price of the large pack"></td><td class="py-1.5"><input class="field" name="credits3" inputmode="decimal" value="10000" aria-label="Credits in the large pack"></td></tr>
+          </tbody>
+        </table>
+        <p class="mt-2 text-base text-muted">Leave a row empty if you sell fewer packs.</p>
+        <div class="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:items-end">
+          <label class="col-span-2 sm:col-span-1">You keep, in %<input class="field mt-1" name="keep" inputmode="decimal" value="70"></label>
+          <label>Stripe's fee, in %<input class="field mt-1" name="feePercent" inputmode="decimal" value="2.9"></label>
+          <label>plus $ per payment<input class="field mt-1" name="feeFixed" inputmode="decimal" value="0.30"></label>
+        </div>
+        <p class="mt-3 text-base text-muted">2.9% + $0.30 is Stripe's price for cards in the US. Yours depends on your country and the card.</p>
+      </fieldset>
+    </div>
+    <div class="self-start lg:sticky lg:top-8">
+      <div class="rounded-lg bg-sheet p-5 sm:p-8" aria-live="polite">
+        <h2 class="text-2xl">Your answer</h2>
+        <p class="mt-4 font-bold text-leak" data-problem hidden></p>
+        <div data-result>
+          <dl class="mt-4 grid grid-cols-2 gap-5">
+            <div><dt>Charge for a normal request</dt><dd class="text-6xl font-extrabold tracking-tight text-brand" data-charge>3</dd></div>
+            <div><dt>Reserve before it starts</dt><dd class="text-6xl font-extrabold tracking-tight" data-reserve>17</dd></div>
+          </dl>
+          <p class="mt-5"><span data-costs>A normal request costs you $0.0090 and the longest one $0.056.</span> Charge what a request really used, and never more than you reserved.</p>
+          <p class="mt-3" data-coarse hidden>One credit is worth more than two requests here, so your users lose a lot to rounding. Put about ten times as many credits into each pack.</p>
+          <table class="mt-6 w-full border-b border-rule text-right text-sm sm:text-base">
+            <thead><tr class="align-bottom text-muted"><th class="pb-2 text-left font-normal" scope="col">Pack</th><th class="pb-2 pl-2 font-normal" scope="col">Normal requests</th><th class="pb-2 pl-2 font-normal" scope="col">Model</th><th class="pb-2 pl-2 font-normal" scope="col">Stripe</th><th class="pb-2 pl-2 font-normal" scope="col">You keep</th></tr></thead>
+            <tbody data-packs></tbody>
+          </table>
+          <p class="mt-3 text-base text-muted">If every credit is used. Taxes, hosting and refunds are not included.</p>
+          <p class="mt-6 flex flex-wrap gap-3">
+            <button type="button" class="btn bg-ink text-white hover:bg-brand" data-copy="link">Copy a link to this</button>
+            <button type="button" class="btn border border-ink hover:bg-ink hover:text-white" data-copy="text">Copy as text</button>
+          </p>
+        </div>
+      </div>
+      <p class="mt-4 text-base text-muted">Everything is worked out in your browser. We do not see your numbers.</p>
+    </div>
+  </form>
+</main>
+
+<section class="band border-t border-rule py-14 lg:py-20">
+  <div class="grid gap-x-16 gap-y-10 md:grid-cols-2">
+    <div>
+      <h2 class="text-2xl lg:text-3xl">How it is worked out</h2>
+      <ol class="mt-5 list-decimal space-y-3 pl-5">
+        <li>For every pack: price, minus Stripe's fee, minus the share you want to keep. That is what the model may cost.</li>
+        <li>Divide it by the credits in the pack. That is what one credit may cost you.</li>
+        <li>Take the smallest result, because somebody will buy exactly that pack. It is usually the large one, where a credit is cheapest.</li>
+        <li>Divide the cost of your request by it and round up. That is what you charge.</li>
+      </ol>
+    </div>
+    <div>
+      <h2 class="text-2xl lg:text-3xl">Why reserve more than you charge?</h2>
+      <p class="mt-5">You only know the real cost of an answer when it is finished. If you just check that the user has one credit left, they can start your most expensive request with it.</p>
+      <p class="mt-4">So set aside the cost of the longest request first. When the answer is there, charge what it used and give the rest back. Do both in one locked step in the database, or requests that arrive together will spend the same credits.</p>
+      <p class="mt-4"><a class="link font-bold" href="/">Credits Kit</a> does this for apps on Supabase and Stripe.</p>
+    </div>
+  </div>
+</section>
+
+{{part:free}}
+{{part:footer}}
+<script>{
+{{script:calculator}}
+  const form = document.querySelector("form");
+  const inputs = [...form.querySelectorAll("input")];
+  const find = (name) => document.querySelector(`[data-${name}]`);
+
+  // A link to this page can carry the numbers, in the order of the fields.
+  const given = location.hash.slice(1).split("_");
+  if (given.length === inputs.length && given.every((value) => /^[\d.]{0,12}$/.test(value))) {
+    inputs.forEach((input, i) => { input.value = given[i]; });
+  }
+
+  const number = (name) => Math.max(0, Number(form.elements[name].value.replaceAll(",", "").trim()) || 0);
+  const money = (value, digits = 2) => `${value < 0 ? "\u2212" : ""}$${Math.abs(value).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+  const small = (value) => money(value, value < 0.01 ? 4 : value < 1 ? 3 : 2);
+  const whole = (value) => value.toLocaleString("en-US");
+  let text = "";
+
+  function update() {
+    const result = plan({
+      typical: { input: number("input"), output: number("output") },
+      longest: { input: number("longInput"), output: number("longOutput") },
+      priceIn: number("priceIn"), priceOut: number("priceOut"), extra: number("extra"),
+      packs: [1, 2, 3].map((i) => ({ price: number(`price${i}`), credits: Math.floor(number(`credits${i}`)) })),
+      keep: number("keep"), feePercent: number("feePercent"), feeFixed: number("feeFixed"),
+    });
+    find("problem").hidden = !result.problem;
+    find("result").hidden = Boolean(result.problem);
+    if (result.problem) {
+      find("problem").textContent = result.problem;
+      return;
+    }
+    const costs = `A normal request costs you ${small(result.typicalCost)} and the longest one ${small(result.longestCost)}.`;
+    find("charge").textContent = whole(result.charge);
+    find("reserve").textContent = whole(result.reserve);
+    find("costs").textContent = costs;
+    find("coarse").hidden = !result.coarse;
+    find("packs").replaceChildren(...result.packs.map((pack) => {
+      const row = document.createElement("tr");
+      row.className = "border-t border-rule align-top";
+      const name = `<td class="py-2 text-left">${money(pack.price, pack.price % 1 ? 2 : 0)}<br><span class="text-muted">${whole(pack.credits)} credits</span></td>`;
+      const cells = [whole(pack.requests), money(pack.modelCost), money(pack.price - pack.afterStripe)];
+      row.innerHTML = `${name}${cells.map((cell) => `<td class="py-2 pl-2">${cell}</td>`).join("")}<td class="py-2 pl-2 font-bold">${money(pack.profit)}<br><span class="font-normal text-muted">${Math.floor(pack.share)}%</span></td>`;
+      return row;
+    }));
+    text = [
+      `Charge ${whole(result.charge)} credits for a normal request. Reserve ${whole(result.reserve)} before it starts.`,
+      costs,
+      ...result.packs.map((pack) => `${money(pack.price)} for ${whole(pack.credits)} credits: ${whole(pack.requests)} requests, you keep ${money(pack.profit)} (${Math.floor(pack.share)}%).`),
+    ].join("\n");
+  }
+
+  const link = () => `${location.origin}/calculator/?src=calculator-link#${inputs.map((input) => input.value.replace(/[^\d.]/g, "")).join("_")}`;
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    const label = button.textContent;
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(button.dataset.copy === "link" ? link() : `${text}\n${link()}`);
+      button.textContent = "Copied";
+      setTimeout(() => { button.textContent = label; }, 1500);
+    });
+  }
+  update();
+}</script>

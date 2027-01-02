@@ -25,16 +25,16 @@
 **ข้อความ:**
 
 > ### Want monthly plans too?
-> Credits Kit Plans adds subscriptions that come with credits every month. It uses the tables you are about to install, so setting it up now saves you a second round.
+> Credits Kit Plans adds subscriptions that come with credits every month. It uses the tables you are about to install, so adding it now saves you a second round.
 >
 > - Credits arrive with every paid invoice, and never for an unpaid one
-> - What is left of a plan's credits ends with the month. Credits people bought stay.
+> - What is left of a plan's credits ends with the month. Credits that people bought stay
 > - Upgrades add the difference for the days that are left
 > - 36 automated tests
 >
-> **$25, one time.** Same 14-day refund.
+> **$25, one time.** The same 14 days to get your money back. It costs the same if you come back for it later.
 >
-> [Add Plans for $25] · [No thanks, just my download]
+> [Add Plans for $25] · [No thanks]
 
 **ในไฟล์มีอะไร:** 17 ไฟล์ 32 KB ฐานข้อมูล, Edge Functions 2 ตัว, แผงเลือกแผน และคู่มือ
 
